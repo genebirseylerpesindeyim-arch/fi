@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sora Prompt Dönüştürücü</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <h1>Sora Görsel Dönüştürücü</h1>
+        <p class="subtitle">
+          Birden fazla görsel yükleyin, Sora promptu ile 2:3 dikey ve yakın plan karakter çıktıları üretin.
+        </p>
+
+        <input id="imageInput" class="sr-only" type="file" accept="image/*" multiple />
+        <div id="uploadArea" class="upload" role="button" tabindex="0" aria-label="Görselleri yükle">
+          <p>Görselleri seç veya sürükle-bırak</p>
+          <button id="pickImagesBtn" type="button" class="secondary-btn">Dosya Seç</button>
+        </div>
+
+        <label for="promptInput" class="label">Prompt (Sora)</label>
+        <textarea id="promptInput" rows="5">Create a stylized 3D illustration character from head to toe, in PNG format, full size, empty-handed, with a smile on their face. 3D cartoon. Hair and shoes must be fully visible. Vertical 2:3 composition. Close-up facial clarity. Figure centered; white space may remain at top and bottom.</textarea>
+
+        <div class="constraints">
+          <span>Oran: <strong>2:3 (dikey)</strong></span>
+          <span>Kompozisyon: <strong>Ortada figür</strong></span>
+          <span>Yüz: <strong>Yakın plan vurgulu</strong></span>
+        </div>
+
+        <button id="transformBtn" type="button">Dönüştür</button>
+        <p id="status" class="status">Henüz görsel yüklenmedi.</p>
+      </section>
+
+      <section class="results">
+        <h2>Çıktılar</h2>
+        <div id="outputGrid" class="output-grid"></div>
+      </section>
+    </main>
+
+    <template id="cardTemplate">
+      <article class="card">
+        <canvas></canvas>
+        <div class="card-footer">
+          <small></small>
+          <a download>PNG indir</a>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
